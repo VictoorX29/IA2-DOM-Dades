@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ca">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>IA2 - DOM i Dades</title>
+	</head>
+	<body>
+		<div class="divTit">
+			<h1>Gestor d'Incidències Informàtiques</h1>
+			<small>Sistema de gestió d'incidències per al departament d'IT</small>
+		</div>
+		<section class="divContInci">
+			<div class="contInci" id="contInciTotal">
+				<p class="numbContInci">5</p>
+				<p class="textContInci">Total Incidències</p>
+			</div>
+			<div class="contInci" id="contInciAbierta">
+				<p class="numbContInci">2</p>
+				<p class="textContInci">Obertes</p>
+			</div>
+			<div class="contInci" id="contInciEnProc">
+				<p class="numbContInci">2</p>
+				<p class="textContInci">En Procés</p>
+			</div>
+			<div class="contInci" id="contInciCerrada">
+				<p class="numbContInci">1</p>
+				<p class="textContInci">Tancades</p>
+			</div>
+		</section>
+		<section class="divFilt">
+			<div>
+				<p>Estat</p>
+				<select name="estado" id="filtEstado">
+					<option value="filtEstTodo" selected>Tots</option>
+					<option value="filtEstAbi">Obert</option>
+					<option value="filtEstEnPr">En Procés</option>
+					<option value="filtEstCerr">Tancat</option>
+				</select>
+			</div>
+			<div>
+				<p>Prioritat</p>
+				<select name="prioridad" id="filtPrioridad">
+					<option value="filtPrioTodo">Totes</option>
+					<option value="filtPrioBaja">Baixa</option>
+					<option value="filtPrioMedia">Mitjana</option>
+					<option value="filtPrioAlta">Alta</option>
+				</select>
+			</div>
+			<div>
+				<button id="btnLimpiarFilt">Netejar Filtres</button>
+			</div>
+		</section>
+		<section class="divInci">
+			<div class="divBtnNuevaInci">
+				<button id="btnNuevaInci">+ Nova Incidència</button>
+			</div>
+			<table id="tblInci"></table>
+		</section>
+	</body>
+	<script src="main.js"></script>
+</html>
