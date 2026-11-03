@@ -4,6 +4,18 @@
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<title>IA2 - DOM i Dades</title>
+		<style>
+			body {
+				position: relative;
+			}
+			#divCrearEditarInci {
+				position: absolute;
+			}
+
+			.hidden {
+				display: none !important;
+			}
+		</style>
 	</head>
 	<body>
 		<div class="divTit">
@@ -57,6 +69,40 @@
 			</div>
 			<table id="tblInci" border="1"></table>
 		</section>
+		<div id="divCrearEditarInci" class="">
+			<p class="titDivCreEditInci"></p>
+			<form action="" id="formCrearEditarInci">
+				<div>
+					<label for="id">ID</label>
+					<input type="text" name="id" id="id" disabled />
+				</div>
+				<div>
+					<label for="">Títol</label>
+					<input type="text" />
+				</div>
+				<div>
+					<label for="">Descripció</label>
+					<input type="text" />
+				</div>
+				<div>
+					<label for="">Estat</label>
+					<input type="text" />
+				</div>
+				<div>
+					<label for="">Prioritat</label>
+					<input type="text" />
+				</div>
+				<div>
+					<label for="">Assignat</label>
+					<input type="text" />
+				</div>
+				<div>
+					<label for="">Data</label>
+					<input type="text" />
+				</div>
+				<button type="submit" id="btnEnviarInci"></button>
+			</form>
+		</div>
 	</body>
 	<script src="main.js"></script>
 </html>
