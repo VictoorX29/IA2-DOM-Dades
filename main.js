@@ -73,9 +73,20 @@ function generarTabla() {
 function crearEditarInci(id) {
 	const ID = parseInt(id);
 	divCEInci.classList.remove('hidden');
-	const inputId = formCEInci.querySelector(`input#id`);
+	const inputId = formCEInci.querySelector('input#id');
+	const inputTit = formCEInci.querySelector('input#titulo');
+	const inputDesc = formCEInci.querySelector('input#descripcion');
+	const inputEst = formCEInci.querySelector('input#estado');
+	const inputPrio = formCEInci.querySelector('input#prioridad');
+	const inputAsig = formCEInci.querySelector('input#asignado');
+	const inputFecha = formCEInci.querySelector('input#fecha');
 	inputId.value = `${!id ? `${incidencias.length + 1}` : ID + 1}`;
-
+	inputTit.value = `${id ? `${incidencias[ID].titol}` : ''}`;
+	inputDesc.value = `${id ? `${incidencias[ID].descripcio}` : ''}`;
+	inputEst.value = `${id ? `${incidencias[ID].estat}` : ''}`;
+	inputPrio.value = `${id ? `${incidencias[ID].prioritat}` : ''}`;
+	inputAsig.value = `${id ? `${incidencias[ID].assignat}` : ''}`;
+	inputFecha.value = `${id ? `${incidencias[ID].dataCreacio}` : ''}`;
 	formCEInci.addEventListener('submit', (e) => {
 		e.preventDefault();
 	});
