@@ -1,32 +1,11 @@
-let incidencias = [
-	{
-		id: '1',
-		titol: "Error d'inici de sessió",
-		descripcio: 'Els usuaris no poden iniciar sessió al sistema',
-		estat: 'obert',
-		prioritat: 'alta',
-		dataCreacio: '2026-10-21',
-		assignat: 'Joan García',
-	},
-	{
-		id: '2',
-		titol: "Error d'inici de sessió",
-		descripcio: 'Els usuaris no poden iniciar sessió al sistema',
-		estat: 'obert',
-		prioritat: 'alta',
-		dataCreacio: '2026-10-21',
-		assignat: 'Sergio Alonso',
-	},
-	{
-		id: '3',
-		titol: "Error d'inici de sessió",
-		descripcio: 'Els usuaris no poden iniciar sessió al sistema',
-		estat: 'obert',
-		prioritat: 'alta',
-		dataCreacio: '2026-10-21',
-		assignat: 'Víctor Martínez',
-	},
-];
+let incidencias = [];
+if (!localStorage.getItem('incidencias')) {
+	localStorage.setItem('incidencias', JSON.stringify(incidencias));
+} else {
+	incidencias = JSON.parse(localStorage.getItem('incidencias'));
+}
+const updateLS = () =>
+	localStorage.setItem('incidencias', JSON.stringify(incidencias));
 const divCEInci = document.querySelector('#divCrearEditarInci');
 
 const btnNuevaInci = document.querySelector('#btnNuevaInci');
@@ -91,6 +70,7 @@ function generarTabla() {
         `;
 	}
 	tBodyTbl.innerHTML = htmlTBody;
+	updateLS();
 }
 function crearEditarInci(id) {
 	const ID = parseInt(id);
@@ -109,11 +89,9 @@ function crearEditarInci(id) {
 	const inputFecha = formCEInci.querySelector('input#fecha');
 	inputId.value = `${!id ? `${incidencias.length + 1}` : ID}`;
 
-	// TODO: ACTUALIZAR LO SIGUIENTE
-	const incidencia = incidencias.filter((i) => {
-		i.id == ID;
-	});
-	console.log(incidencia);
+	// TO-DO: ACTUALIZAR LO SIGUIENTE
+	const incidencia = incidencias.find((i) => i.id == id);
+
 	inputTit.value = `${id ? `${incidencia.titol}` : ''}`;
 	inputDesc.value = `${id ? `${incidencia.descripcio}` : ''}`;
 	inputEst.value = `${id ? `${incidencia.estat}` : ''}`;
@@ -140,12 +118,12 @@ function crearEditarInci(id) {
 			} else {
 				divCEInci.classList.add('hidden');
 				if (id) {
-					incidencias[ID].titol = inputTit.value;
-					incidencias[ID].descripcio = inputDesc.value;
-					incidencias[ID].estat = inputEst.value;
-					incidencias[ID].prioritat = inputPrio.value;
-					incidencias[ID].dataCreacio = inputFecha.value;
-					incidencias[ID].assignat = inputAsig.value;
+					incidencia.titol = inputTit.value;
+					incidencia.descripcio = inputDesc.value;
+					incidencia.estat = inputEst.value;
+					incidencia.prioritat = inputPrio.value;
+					incidencia.dataCreacio = inputFecha.value;
+					incidencia.assignat = inputAsig.value;
 				} else {
 					incidencias.push({
 						id: inputId.value,
@@ -164,7 +142,10 @@ function crearEditarInci(id) {
 	);
 }
 function eliminarInci(id) {
-	incidencias.splice(0, 1);
+	incidencias.splice(
+		incidencias.findIndex((i) => i.id == id),
+		1,
+	);
 	generarTabla();
 }
 generarTabla();

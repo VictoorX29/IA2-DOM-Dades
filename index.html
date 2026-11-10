@@ -53,7 +53,7 @@
 			<div>
 				<p>Prioritat</p>
 				<select name="prioridad" id="filtPrioridad">
-					<option value="filtPrioTodo">Totes</option>
+					<option value="filtPrioTodo" selected>Totes</option>
 					<option value="filtPrioBaja">Baixa</option>
 					<option value="filtPrioMedia">Mitjana</option>
 					<option value="filtPrioAlta">Alta</option>
@@ -71,7 +71,7 @@
 		</section>
 		<div id="divCrearEditarInci" class="hidden">
 			<p class="titDivCreEditInci"></p>
-			<form action="" id="formCrearEditarInci">
+			<form id="formCrearEditarInci" method="post" action=".">
 				<div>
 					<label for="id">ID</label>
 					<input type="text" name="id" id="id" disabled />
