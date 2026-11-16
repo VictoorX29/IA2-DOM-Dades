@@ -7,16 +7,11 @@
 		<title>IA2 - DOM i Dades</title>
 		<link rel="stylesheet" href="style.css" />
 	</head>
-	<body class="w-5xl mx-auto py-6 px-8">
-		<header class="bg-blue-500 text-white">
-			<div class="text-center py-5">
-				<h1 class="text-3xl font-semibold">
-					🔧 Gestor d'Incidències Informàtiques
-				</h1>
-				<small>Sistema de gestió d'incidències per al departament d'IT</small>
-			</div>
-		</header>
-		<main id="app"></main>
+	<body class="max-w-5xl w-full mx-auto py-6 px-8 min-h-dvh flex flex-col">
+		<header id="header"></header>
+		<main id="app" class="flex-1 py-6 overflow-y-auto"></main>
+		<footer id="footer"></footer>
+		<!-- <main id="app"></main> -->
 		<script type="module" src="/src/main.js"></script>
 	</body>
 </html>
