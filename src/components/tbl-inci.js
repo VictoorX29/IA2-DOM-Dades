@@ -1,3 +1,3 @@
 export const tblInci = () => {
-	return `Adiós`;
+	return ``;
 };

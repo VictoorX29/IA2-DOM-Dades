@@ -1,4 +1,4 @@
 @import 'tailwindcss';
 .slcFilt {
-	@apply w-full px-2 py-1 border border-gray-200 rounded-sm text-sm;
+	@apply w-full px-2 border rounded-sm text-sm h-7;
 }
