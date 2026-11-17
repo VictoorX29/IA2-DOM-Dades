@@ -1,11 +1,21 @@
+import { incidencias } from '../data/incidencias-bd';
 import { cardInci } from './cont-inci';
 export const divContIncis = () => {
 	return `
     <div class="pt-4 grid grid-cols-4 gap-4">
-        ${cardInci(5, 'Total Incidències')}
-        ${cardInci(2, 'Obertes')}
-        ${cardInci(2, 'En Procés')}
-        ${cardInci(1, 'Tancades')}
+        ${cardInci(incidencias.length, 'Total Incidències')}
+        ${cardInci(
+					incidencias.filter((i) => i.estat === 'Obert').length,
+					'Obertes',
+				)}
+        ${cardInci(
+					incidencias.filter((i) => i.estat === 'En Procés').length,
+					'En Procés',
+				)}
+        ${cardInci(
+					incidencias.filter((i) => i.estat === 'Tancat').length,
+					'Tancades',
+				)}
     </div>
     `;
 };
