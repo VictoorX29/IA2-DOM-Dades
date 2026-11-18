@@ -9,9 +9,9 @@ const rutas = {
 const router = async () => {
 	const view = rutas[location.hash];
 	if (!view) {
-		location.replace('#/incidencias');
-		return;
-	}
+			location.replace('#/incidencias');
+			return;
+		}
 	app.innerHTML = await view();
 };
 window.addEventListener('hashchange', router);
