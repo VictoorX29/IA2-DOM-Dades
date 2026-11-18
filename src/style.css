@@ -2,3 +2,27 @@
 .slcFilt {
 	@apply w-full px-2 border rounded-sm text-sm h-7;
 }
+.btnAction {
+	@apply px-1.5 py-1 rounded-sm;
+}
+.tdSpan {
+	@apply p-1 font-medium rounded-md text-xs;
+}
+.estat-Obert {
+	@apply bg-amber-300 text-black;
+}
+.estat-En.Procés {
+	@apply bg-cyan-300 text-black;
+}
+.estat-Tancat {
+	@apply bg-green-700 text-white;
+}
+.prio-Alta {
+	@apply bg-red-500 text-white;
+}
+.prio-Mitjana {
+	@apply bg-amber-300 text-black;
+}
+.prio-Baixa {
+	@apply bg-blue-500 text-white;
+}

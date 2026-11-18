@@ -7,8 +7,8 @@ export const tblInci = () => {
 	}
 	const tblHead = () => {
 		return `
-		<thead class="text-sm bg-gray-100">
-			<tr>
+		<thead class="bg-gray-100 border-b border-gray-200">
+			<tr class="text-left">
 				<th>Nº Inc</th>
 				<th>Títol</th>
 				<th>Descripció</th>
@@ -23,7 +23,7 @@ export const tblInci = () => {
 	};
 	const tblBody = () => {
 		return `
-		<tbody class="text-xs">
+		<tbody class="divide-y divide-gray-200 bg-gray-50">
 		${incidencias
 			.map(
 				(inc) =>
@@ -32,13 +32,13 @@ export const tblInci = () => {
 				<td>${inc.id}</td>
 				<td>${inc.titol}</td>
 				<td>${inc.descripcio}</td>
-				<td>${inc.estat}</td>
-				<td>${inc.prioritat}</td>
+				<td><span class="tdSpan estat-${inc.estat}">${inc.estat}</span></td>
+				<td><span class="tdSpan prio-${inc.prioritat}">${inc.prioritat}</span></td>
 				<td>${inc.assignat}</td>
 				<td>${inc.dataCreacio}</td>
-				<td>
-					<a href="">Edita</a>
-					<a href="">Elimina</a>
+				<td class="text-white">
+					<a href="" class="bg-emerald-500 btnAction">Edita</a>
+					<a href="" class="bg-red-500 btnAction">Elimina</a>
 				</td>
 			</tr>
 			`,
@@ -48,8 +48,8 @@ export const tblInci = () => {
 		`;
 	};
 	return `
-	<div class="w-full pt-3">
-		<table class="">
+	<div class="mt-3 overflow-hidden border border-gray-200 rounded-md">
+		<table class="w-full [&_th]:py-1.5 [&_th]:px-1 [&_td]:py-2 [&_td]:px-1 text-xs">
 			${tblHead()}
 			${tblBody()}
 		</table>
