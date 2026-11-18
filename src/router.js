@@ -2,8 +2,6 @@ import { incidenciasHome } from './views/incidencias-home';
 import { incidenciasAdd } from './views/incidencias-add';
 const app = document.querySelector('#app');
 
-// app.innerHTML = incidenciasHome();
-// app.innerHTML = incidenciasAddEdit();
 const rutas = {
 	'#/incidencias': incidenciasHome,
 	'#/incidencias/nueva': incidenciasAdd,

@@ -7,7 +7,7 @@ export const tblInci = () => {
 	}
 	const tblHead = () => {
 		return `
-		<thead class="bg-gray-100 border-b border-gray-200">
+		<thead class="bg-gray-200 border-b border-gray-300">
 			<tr class="text-left">
 				<th>Nº Inc</th>
 				<th>Títol</th>
@@ -28,7 +28,7 @@ export const tblInci = () => {
 			.map(
 				(inc) =>
 					`
-			<tr>
+			<tr class="hover:bg-gray-100" data-inc="/${inc.id}">
 				<td>${inc.id}</td>
 				<td>${inc.titol}</td>
 				<td>${inc.descripcio}</td>
