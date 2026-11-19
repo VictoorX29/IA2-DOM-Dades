@@ -1,5 +1,6 @@
+import { abutton } from '../components/a-button';
 export const incidenciasAdd = () => {
 	return `
-	<a href="#/">Volver</a>
+	${abutton('#/incidencias', 'Volver')}
 	<p>Formulario de prueba</p>`;
 };
