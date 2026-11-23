@@ -1,12 +1,12 @@
 import { incidenciasHome } from './views/incidencias-home';
-import { incidenciasAdd } from './views/incidencias-add';
+import { incidenciasForm } from './views/incidencias-form';
 import { incidenciasId } from './views/incidencias-id';
 import { getIncidenciasId } from './services/incidencias-service';
 const app = document.querySelector('#app');
 
 const rutas = {
 	'#/incidencias': incidenciasHome,
-	'#/incidencias/nueva': incidenciasAdd,
+	'#/incidencias/nueva': incidenciasForm,
 };
 const router = async () => {
 	let view = rutas[location.hash];
@@ -14,6 +14,17 @@ const router = async () => {
 	if (!view && location.hash.startsWith('#/incidencias/')) {
 		id = location.hash.slice('#/incidencias/'.length);
 		if (getIncidenciasId(id)) view = incidenciasId;
+	}
+	if (
+		!view &&
+		location.hash.startsWith('#/incidencias/') &&
+		location.hash.endsWith('/editar')
+	) {
+		id = location.hash.slice(
+			'#/incidencias/'.length,
+			location.hash.indexOf('/editar'),
+		);
+		if (getIncidenciasId(id)) view = incidenciasForm;
 	}
 	if (!view) {
 		location.replace('#/incidencias');

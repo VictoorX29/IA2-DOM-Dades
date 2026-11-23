@@ -2,7 +2,7 @@ import { incidencias } from '../data/incidencias-bd';
 export const tblInci = () => {
 	if (!incidencias.length) {
 		return `
-		<p>No hay incidencias</p>
+		<p>No hi ha incidències</p>
 		`;
 	}
 	const tblHead = () => {
@@ -37,8 +37,8 @@ export const tblInci = () => {
 				<td>${inc.assignat}</td>
 				<td>${inc.dataCreacio}</td>
 				<td class="text-white">
-					<a href="" class="bg-emerald-500 btnAction">Edita</a>
-					<a href="" class="bg-red-500 btnAction">Elimina</a>
+					<a href="#/incidencias/${inc.id}/editar" class="bg-emerald-500 btnAction" data-id="${inc.id}" data-action="editar">Edita</a>
+					<a href class="bg-red-500 btnAction" data-id="${inc.id}" data-action="eliminar">Elimina</a>
 				</td>
 			</tr>
 			`,
