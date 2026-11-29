@@ -28,9 +28,9 @@ src/
 ├── views/                        # Vistes: llistat, detall, formulari, capçalera i peu
 │   └── incidencias-form.js       # Formulari únic per a alta i edició
 ├── services/
-│   └── incidencias-service.js    # Consulta, filtre, alta, edició, eliminació, estats i prioritats vàlids
+│   └── incidencias-service.js    # Consulta, filtre, alta, edició, eliminació i desament a localStorage
 └── data/
-    └── incidencias-bd.js         # Dades de mostra (en memòria)
+    └── incidencias-bd.js         # Dades de mostra (només si no hi ha res desat)
 ```
 
 ## Rutes
@@ -46,7 +46,7 @@ Una ruta o un ID inexistent redirigeix al llistat.
 
 ## Persistència
 
-De moment les dades només es guarden en memòria (`src/data/incidencias-bd.js`). En recarregar la pàgina es perden els canvis. La persistència amb `localStorage` s'afegeix a l'E05.
+Les dades es guarden a `localStorage` amb la clau `incidencies` (vegeu la secció E05). Per tornar a les dades de mostra, cal esborrar aquesta clau des de les DevTools (Application → Local Storage).
 
 ## Traçabilitat
 
@@ -55,8 +55,8 @@ De moment les dades només es guarden en memòria (`src/data/incidencias-bd.js`)
 | E01      | S2, S5, S6 | —                           | —                         | —                                                        | —                          | Fet abans d'aplicar el flux de l'enunciat |
 | E02      | S3, S6     | `ia2/e02-vistes`            | —                         | [#1](https://github.com/VictoorX29/IA2-DOM-Dades/pull/1) | sense etiqueta · `5cb65d0` | Llistat, detall i rutes inexistents       |
 | E03      | S3, S4, S6 | `ia2/e03-formulari`         | `b31bc46`, `c3b6bcd`      | [#3](https://github.com/VictoorX29/IA2-DOM-Dades/pull/3) | `v0.3.0` · `3b61e4a`       | Vegeu la secció E03                       |
-| E04      | S2, S3, S5 | `ia2/e04-filtre-eliminacio` | `9a620dc`, `c3fcec4`      | pendent                                                  | `v0.4.0` · pendent         | Vegeu la secció E04                       |
-| E05      | S5, S6     | `ia2/e05-persistencia`      |                           |                                                          | `v1.0.0`                   |                                           |
+| E04      | S2, S3, S5 | `ia2/e04-filtre-eliminacio` | `9a620dc`, `c3fcec4`      | [#4](https://github.com/VictoorX29/IA2-DOM-Dades/pull/4) | `v0.4.0` · `e8bdec1`       | Vegeu la secció E04                       |
+| E05      | S5, S6     | `ia2/e05-persistencia`      | `26a6f62`                 | pendent                                                  | `v1.0.0` · pendent         | Vegeu la secció E05                       |
 
 ## E03 — Formulari d'alta i edició (v0.3.0)
 
@@ -117,7 +117,28 @@ De moment les dades només es guarden en memòria (`src/data/incidencias-bd.js`)
 | Navegar diverses vegades i eliminar → una sola confirmació                 | ✅                      |
 | `npm run preview`                                                          | ✅                      |
 
+## E05 — Persistència i versió final (v1.0.0)
+
+- El servei (`incidencias-service.js`) llegeix les dades de `localStorage` (clau `incidencies`) en carregar l'aplicació.
+- Si la clau no existeix, es fan servir les dades de mostra. Si existeix, es fa servir el que hi ha desat, encara que sigui una llista buida (`[]`).
+- Després de crear, editar o eliminar, el servei desa la llista amb `guardar()`. El router i les vistes no accedeixen directament a `localStorage`.
+- Els comptadors de la capçalera també agafen les dades del servei.
+
+### Comprovacions
+
+| Prova                                                             | Resultat                |
+| ----------------------------------------------------------------- | ----------------------- |
+| `npm run build`                                                   | ✅ Compila sense errors |
+| Primera càrrega sense la clau → surten les dades de mostra        | ✅                      |
+| Crear una incidència i recarregar → es conserva amb el mateix ID  | ✅                      |
+| Editar una incidència i recarregar → es conserven els canvis      | ✅                      |
+| Eliminar una incidència i recarregar → no torna a sortir          | ✅                      |
+| Eliminar-les totes i recarregar → la llista buida es conserva     | ✅                      |
+| Recarregar al detall (`#/incidencias/ID`) → es mostra la fitxa    | ✅                      |
+| `npm run preview`                                                 | ✅                      |
+
 ## Limitacions conegudes
 
-- Les dades només són en memòria fins a l'E05.
+- No es controlen els errors de `localStorage`: si les dades desades estan malmeses (JSON incorrecte), l'aplicació no carrega.
+- Els comptadors de la capçalera es pinten un sol cop en carregar i no s'actualitzen fins a recarregar.
 - Les rutes i alguns noms de fitxer són en castellà (`incidencias`, `nueva`) en lloc dels de l'enunciat (`incidencies`, `nova`).
