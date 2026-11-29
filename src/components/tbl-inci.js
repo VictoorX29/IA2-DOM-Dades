@@ -1,4 +1,5 @@
 import { incidencias } from '../data/incidencias-bd';
+import { escapar } from '../utils/escapar';
 export const tblInci = () => {
 	if (!incidencias.length) {
 		return `
@@ -26,19 +27,19 @@ export const tblInci = () => {
 		<tbody class="divide-y divide-gray-200 bg-gray-50">
 		${incidencias
 			.map(
-				(inc) =>
+				(i) =>
 					`
-			<tr class="hover:bg-gray-100 cursor-cell" data-inc="${inc.id}">
-				<td>${inc.id}</td>
-				<td>${inc.titol}</td>
-				<td>${inc.descripcio}</td>
-				<td><span class="tdSpan estat-${inc.estat}">${inc.estat}</span></td>
-				<td><span class="tdSpan prio-${inc.prioritat}">${inc.prioritat}</span></td>
-				<td>${inc.assignat}</td>
-				<td>${inc.dataCreacio}</td>
+			<tr class="hover:bg-gray-100 cursor-cell" data-inc="${i.id}">
+				<td>${i.id}</td>
+				<td class="whitespace-normal">${escapar(i.titol)}</td>
+				<td class="whitespace-normal">${escapar(i.descripcio)}</td>
+				<td><span class="tdSpan estat-${i.estat}">${i.estat}</span></td>
+				<td><span class="tdSpan prio-${i.prioritat}">${i.prioritat}</span></td>
+				<td class="whitespace-normal">${escapar(i.assignat)}</td>
+				<td>${i.dataCreacio}</td>
 				<td class="text-white">
-					<a href="#/incidencias/${inc.id}/editar" class="bg-emerald-500 btnAction" data-id="${inc.id}" data-action="editar">Edita</a>
-					<a href class="bg-red-500 btnAction" data-id="${inc.id}" data-action="eliminar">Elimina</a>
+					<a href="#/incidencias/${i.id}/editar" class="bg-emerald-500 btnAction" data-id="${i.id}" data-action="editar">Edita</a>
+					<a href class="bg-red-500 btnAction" data-id="${i.id}" data-action="eliminar">Elimina</a>
 				</td>
 			</tr>
 			`,
@@ -48,8 +49,8 @@ export const tblInci = () => {
 		`;
 	};
 	return `
-	<div class="mt-3 overflow-hidden border border-gray-200 rounded-md flex-1 min-h-0 overflow-y-auto">
-		<table class="w-full [&_th]:py-1.5 [&_th]:px-1 [&_td]:py-2 [&_td]:px-1 text-xs">
+	<div class="mt-3 overflow-hidden border border-gray-200 rounded-md flex-1 min-h-0 overflow-y-auto overflow-x-auto">
+		<table class="w-full [&_th]:py-1.5 [&_th]:px-1 [&_td]:py-2 [&_td]:px-1 text-xs whitespace-nowrap">
 			${tblHead()}
 			${tblBody()}
 		</table>

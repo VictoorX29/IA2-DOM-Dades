@@ -1,4 +1,17 @@
 import { incidencias } from '../data/incidencias-bd';
+export const estats = ['Obert', 'En Procés', 'Tancat'];
+export const prioritats = ['Baixa', 'Mitjana', 'Alta'];
+
 export const getIncidenciasId = (id) => {
-	return incidencias.find((i) => i.id === id);
+	return incidencias.find((i) => i.id == id);
+};
+export const newIncidencia = (inci) => {
+	const ahora = new Date();
+	const n = {
+		id: String(Math.max(0, ...incidencias.map((i) => parseInt(i.id))) + 1),
+		dataCreacio: ahora.toLocaleDateString('sv-SE'),
+	};
+	Object.assign(inci, n);
+	incidencias.push(inci);
+	return inci;
 };
