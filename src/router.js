@@ -2,6 +2,7 @@ import { incidenciasHome } from './views/incidencias-home';
 import { incidenciasForm } from './views/incidencias-form';
 import { incidenciasId } from './views/incidencias-id';
 import {
+	editIncidencia,
 	estats,
 	prioritats,
 	getIncidenciasId,
@@ -86,6 +87,12 @@ app.addEventListener('submit', (e) => {
 		};
 		if (!iptId) {
 			i = newIncidencia(inci);
+		} else {
+			i = editIncidencia(iptId, inci);
+			if (!i) {
+				msgError.textContent = 'Aquesta incidència ja no existeix';
+				return;
+			}
 		}
 		location.hash = `#/incidencias/${i.id}`;
 	}

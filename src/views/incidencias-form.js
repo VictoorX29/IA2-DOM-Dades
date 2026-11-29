@@ -1,4 +1,3 @@
-import { abutton } from '../components/a-button';
 import {
 	estats,
 	getIncidenciasId,
@@ -10,7 +9,6 @@ export const incidenciasForm = (id) => {
 	const inci = getIncidenciasId(id);
 
 	return `
-	${abutton('#/incidencias', 'Tornar')}
 	<div class="w-full max-w-xl mx-auto mt-4 flex flex-col gap-4 border border-gray-200 rounded-lg p-6 shadow-sm">
 	<h2 class="text-2xl font-medium">${inci ? `Editar incidència ${inci.id}` : 'Nova incidència'}</h2>
 	<form id="form-inci" novalidate class="[&_[aria-invalid=true]]:border-red-500 flex flex-col gap-3 [&_label]:flex [&_label]:flex-col [&_label]:gap-1 [&_input]:border [&_input]:border-gray-300 [&_input]:rounded-md [&_input]:p-1.5 [&_textarea]:border [&_textarea]:border-gray-300 [&_textarea]:rounded-md [&_textarea]:p-1.5 [&_select]:border [&_select]:border-gray-300 [&_select]:rounded-md [&_select]:p-1.5">
@@ -62,9 +60,13 @@ export const incidenciasForm = (id) => {
 
 		<p id="form-error" class="text-red-600 text-sm" role="alert"></p>
 
-		<button type="submit" class="bg-emerald-500 hover:bg-emerald-400 active:bg-emerald-600 active:scale-95 transition text-white rounded-md px-3 py-1.5 mt-2 cursor-pointer">
-			${inci ? 'Desar canvis' : 'Afegir incidència'}
-		</button>
+		<div class="mt-2 w-auto gap-2 grid grid-cols-2 text-center">
+			<button type="submit" class="bg-emerald-500 hover:bg-emerald-400 active:bg-emerald-600 active:scale-95 transition rounded-md px-3 py-1.5 cursor-pointer">
+				${inci ? 'Desar canvis' : 'Afegir incidència'}
+			</button>
+			<a class="bg-red-500 hover:bg-red-400 active:bg-red-600 active:scale-95 transition rounded-md px-3 py-1.5 cursor-pointer" href="${inci ? `#/incidencias/${inci.id}` : '#/incidencias'}">Cancel·lar</a>
+		</div>
+		
 	</form>
 	</div>`;
 };

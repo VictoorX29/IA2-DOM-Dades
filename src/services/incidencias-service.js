@@ -15,3 +15,9 @@ export const newIncidencia = (inci) => {
 	incidencias.push(inci);
 	return inci;
 };
+export const editIncidencia = (id, inci) => {
+	const i = incidencias.find((i) => i.id == id);
+	if (!i) return null;
+	Object.assign(i, inci);
+	return i;
+};
