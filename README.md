@@ -1,0 +1,95 @@
+# IA2 - DOM i Dades · Gestor d'incidències
+
+Aplicació SPA feta amb Vite, JavaScript i Tailwind CSS per gestionar incidències informàtiques amb rutes hash.
+
+Repositori: https://github.com/VictoorX29/IA2-DOM-Dades
+
+## Instal·lació
+
+```bash
+npm install
+```
+
+## Scripts
+
+| Script            | Descripció                        |
+| ----------------- | --------------------------------- |
+| `npm run dev`     | Servidor de desenvolupament       |
+| `npm run build`   | Compilació de producció a `dist/` |
+| `npm run preview` | Revisió de la versió compilada    |
+
+## Estructura
+
+```
+src/
+├── main.js                       # Punt d'entrada: estils, capçalera, peu i router
+├── router.js                     # Rutes hash, hashchange i delegació d'esdeveniments a #app
+├── components/                   # Peces reutilitzables (botó, taula, filtres, comptadors)
+├── views/                        # Vistes: llistat, detall, formulari, capçalera i peu
+│   └── incidencias-form.js       # Formulari únic per a alta i edició
+├── services/
+│   └── incidencias-service.js    # Consulta, alta, edició, estats i prioritats vàlids
+└── data/
+    └── incidencias-bd.js         # Dades de mostra (en memòria)
+```
+
+## Rutes
+
+| Ruta                      | Vista                                            |
+| ------------------------- | ------------------------------------------------ |
+| `#/incidencias`           | Llistat                                          |
+| `#/incidencias/nueva`     | Formulari d'alta                                 |
+| `#/incidencias/ID`        | Detall                                           |
+| `#/incidencias/ID/editar` | Formulari d'edició (mateix component que l'alta) |
+
+Una ruta o un ID inexistent redirigeix al llistat.
+
+## Persistència
+
+De moment les dades només es guarden en memòria (`src/data/incidencias-bd.js`). En recarregar la pàgina es perden els canvis. La persistència amb `localStorage` s'afegeix a l'E05.
+
+## Traçabilitat
+
+| Exercici | Sessions   | Branca                      | Commits obligatoris (SHA) | PR (URL)                                                 | Etiqueta i SHA de merge    | Comprovacions/resultat                    |
+| -------- | ---------- | --------------------------- | ------------------------- | -------------------------------------------------------- | -------------------------- | ----------------------------------------- |
+| E01      | S2, S5, S6 | —                           | —                         | —                                                        | —                          | Fet abans d'aplicar el flux de l'enunciat |
+| E02      | S3, S6     | `ia2/e02-vistes`            | —                         | [#1](https://github.com/VictoorX29/IA2-DOM-Dades/pull/1) | sense etiqueta · `5cb65d0` | Llistat, detall i rutes inexistents       |
+| E03      | S3, S4, S6 | `ia2/e03-formulari`         | `b31bc46`, `c3b6bcd`      | pendent                                                  | `v0.3.0` · pendent         | Vegeu la secció E03                       |
+| E04      | S2, S3, S5 | `ia2/e04-filtre-eliminacio` |                           |                                                          | `v0.4.0`                   |                                           |
+| E05      | S5, S6     | `ia2/e05-persistencia`      |                           |                                                          | `v1.0.0`                   |                                           |
+
+## E03 — Formulari d'alta i edició (v0.3.0)
+
+- Un sol component (`incidenciasForm`) per a l'alta i l'edició: el camp ocult `form-id` buit indica alta.
+- `submit` gestionat amb delegació a `#app` i `preventDefault()`.
+- Validació: títol, descripció i persona assignada obligatoris (`trim()`, no s'accepten només espais). L'estat i la prioritat han de ser a les llistes del servei.
+- Cada camp té el seu missatge d'error (`aria-describedby`) i es marca amb `aria-invalid` (vora vermella). El focus va al primer camp amb error i un avís general a `#form-error` (`role="alert"`). Els valors escrits es conserven.
+- Els textos de les dades (títol, descripció, assignat) s'escapen amb `escapar()` (`src/utils/escapar.js`) al llistat, al detall i al formulari.
+- Alta: el servei genera l'ID (màxim + 1) i la data de creació (data local, `AAAA-MM-DD`).
+- Edició: es conserven l'ID i la data de creació.
+- Després de desar es mostra el detall de la incidència.
+- `Cancel·lar` torna al detall (edició) o al llistat (alta) sense modificar dades.
+
+### Comprovacions
+
+| Prova                                                                         | Resultat                |
+| ----------------------------------------------------------------------------- | ----------------------- |
+| `npm run build`                                                               | ✅ Compila sense errors |
+| Servei: l'alta genera un ID nou (string) i la data d'avui, i es pot consultar | ✅                      |
+| Servei: l'edició conserva l'ID i la data de creació                           | ✅                      |
+| Servei: editar un ID inexistent retorna `null`                                | ✅                      |
+| Alta vàlida → detall de la nova incidència                                    | ✅                      |
+| Alta invàlida: missatge d'error i valors conservats                           | ✅                      |
+| Camps només amb espais → error                                                | ✅                      |
+| Edició → detall actualitzat, mateix ID i data                                 | ✅                      |
+| Cancel·lar alta i edició → sense canvis                                       | ✅                      |
+| Canvi de fitxa (editar 1 → editar 2 → nova) amb camps i errors correctes      | ✅                      |
+| Ús amb teclat (Tab, Enter)                                                    | ✅                      |
+| Errors per camp: missatge, vora vermella i focus al primer error              | ✅                      |
+| Títol `<b>hola</b> "x"` → es mostra com a text al llistat, detall i formulari | ✅                      |
+| `npm run preview`                                                             | ✅                      |
+
+## Limitacions conegudes
+
+- Les dades només són en memòria fins a l'E05.
+- Les rutes i alguns noms de fitxer són en castellà (`incidencias`, `nueva`) en lloc dels de l'enunciat (`incidencies`, `nova`).
