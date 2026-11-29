@@ -1,9 +1,14 @@
-import { incidencias } from '../data/incidencias-bd';
+import { totalIncidencias } from '../services/incidencias-service';
 import { escapar } from '../utils/escapar';
-export const tblInci = () => {
-	if (!incidencias.length) {
+export const tblInci = (llista) => {
+	if (!totalIncidencias()) {
 		return `
-		<p>No hi ha incidències</p>
+		<p class="mt-3">No hi ha incidències</p>
+		`;
+	}
+	if (!llista.length) {
+		return `
+		<p class="mt-3">Cap incidència coincideix amb els filtres</p>
 		`;
 	}
 	const tblHead = () => {
@@ -25,7 +30,7 @@ export const tblInci = () => {
 	const tblBody = () => {
 		return `
 		<tbody class="divide-y divide-gray-200 bg-gray-50">
-		${incidencias
+		${llista
 			.map(
 				(i) =>
 					`
@@ -39,7 +44,7 @@ export const tblInci = () => {
 				<td>${i.dataCreacio}</td>
 				<td class="text-white">
 					<a href="#/incidencias/${i.id}/editar" class="bg-emerald-500 btnAction" data-id="${i.id}" data-action="editar">Edita</a>
-					<a href class="bg-red-500 btnAction" data-id="${i.id}" data-action="eliminar">Elimina</a>
+					<button type="button" class="bg-red-500 btnAction cursor-pointer" data-id="${i.id}" data-action="eliminar">Elimina</button>
 				</td>
 			</tr>
 			`,

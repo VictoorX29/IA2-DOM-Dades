@@ -21,3 +21,22 @@ export const editIncidencia = (id, inci) => {
 	Object.assign(i, inci);
 	return i;
 };
+export const deleteIncidencia = (id) => {
+	const pos = incidencias.findIndex((i) => i.id == id);
+	if (pos === -1) return false;
+	incidencias.splice(pos, 1);
+	return true;
+};
+export const getIncidencias = (estat, prioritat) => {
+	let llista = incidencias;
+	if (estat !== 'tots') {
+		llista = llista.filter((i) => i.estat === estat);
+	}
+	if (prioritat !== 'totes') {
+		llista = llista.filter((i) => i.prioritat === prioritat);
+	}
+	return llista;
+};
+export const totalIncidencias = () => {
+	return incidencias.length;
+};
