@@ -56,7 +56,7 @@ Les dades es guarden a `localStorage` amb la clau `incidencies` (vegeu la secci�
 | E02      | S3, S6     | `ia2/e02-vistes`            | —                         | [#1](https://github.com/VictoorX29/IA2-DOM-Dades/pull/1) | sense etiqueta · `5cb65d0` | Llistat, detall i rutes inexistents       |
 | E03      | S3, S4, S6 | `ia2/e03-formulari`         | `b31bc46`, `c3b6bcd`      | [#3](https://github.com/VictoorX29/IA2-DOM-Dades/pull/3) | `v0.3.0` · `3b61e4a`       | Vegeu la secció E03                       |
 | E04      | S2, S3, S5 | `ia2/e04-filtre-eliminacio` | `9a620dc`, `c3fcec4`      | [#4](https://github.com/VictoorX29/IA2-DOM-Dades/pull/4) | `v0.4.0` · `e8bdec1`       | Vegeu la secció E04                       |
-| E05      | S5, S6     | `ia2/e05-persistencia`      | `26a6f62`                 | pendent                                                  | `v1.0.0` · pendent         | Vegeu la secció E05                       |
+| E05      | S5, S6     | `ia2/e05-persistencia`      | `26a6f62`                 | [#5](https://github.com/VictoorX29/IA2-DOM-Dades/pull/5) | `v1.0.0` · `98e48ab`       | Vegeu la secció E05                       |
 
 ## E03 — Formulari d'alta i edició (v0.3.0)
 
