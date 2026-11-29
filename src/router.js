@@ -10,6 +10,8 @@ import {
 	newIncidencia,
 } from './services/incidencias-service';
 const app = document.querySelector('#app');
+let filtreEstat = 'tots';
+let filtrePrioritat = 'totes';
 
 const rutas = {
 	'#/incidencias': incidenciasHome,
@@ -37,7 +39,7 @@ const router = async () => {
 		location.replace('#/incidencias');
 		return;
 	}
-	app.innerHTML = await view(id);
+	app.innerHTML = await view(id, filtreEstat, filtrePrioritat);
 };
 window.addEventListener('hashchange', router);
 app.addEventListener('click', async (e) => {
@@ -50,12 +52,26 @@ app.addEventListener('click', async (e) => {
 				await router();
 			}
 		}
+		if (accio.dataset.action === 'netejar') {
+			filtreEstat = 'tots';
+			filtrePrioritat = 'totes';
+			await router();
+		}
 		return;
 	}
 	const fila = clic.closest('[data-inc]');
 	if (fila) {
 		location.hash = '#/incidencias/' + fila.dataset.inc;
 	}
+});
+app.addEventListener('change', async (e) => {
+	const target = e.target;
+	if (target.id === 'filtre-estat') {
+		filtreEstat = target.value;
+	} else if (target.id === 'filtre-prioritat') {
+		filtrePrioritat = target.value;
+	} else return;
+	await router();
 });
 app.addEventListener('submit', (e) => {
 	e.preventDefault();

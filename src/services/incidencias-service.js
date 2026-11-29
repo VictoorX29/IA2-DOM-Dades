@@ -27,3 +27,16 @@ export const deleteIncidencia = (id) => {
 	incidencias.splice(pos, 1);
 	return true;
 };
+export const getIncidencias = (estat, prioritat) => {
+	let llista = incidencias;
+	if (estat !== 'tots') {
+		llista = llista.filter((i) => i.estat === estat);
+	}
+	if (prioritat !== 'totes') {
+		llista = llista.filter((i) => i.prioritat === prioritat);
+	}
+	return llista;
+};
+export const totalIncidencias = () => {
+	return incidencias.length;
+};

@@ -1,9 +1,14 @@
-import { incidencias } from '../data/incidencias-bd';
+import { totalIncidencias } from '../services/incidencias-service';
 import { escapar } from '../utils/escapar';
-export const tblInci = () => {
-	if (!incidencias.length) {
+export const tblInci = (llista) => {
+	if (!totalIncidencias()) {
 		return `
-		<p>No hi ha incidències</p>
+		<p class="mt-3">No hi ha incidències</p>
+		`;
+	}
+	if (!llista.length) {
+		return `
+		<p class="mt-3">Cap incidència coincideix amb els filtres</p>
 		`;
 	}
 	const tblHead = () => {
@@ -25,7 +30,7 @@ export const tblInci = () => {
 	const tblBody = () => {
 		return `
 		<tbody class="divide-y divide-gray-200 bg-gray-50">
-		${incidencias
+		${llista
 			.map(
 				(i) =>
 					`
