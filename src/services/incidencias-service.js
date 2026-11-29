@@ -21,3 +21,9 @@ export const editIncidencia = (id, inci) => {
 	Object.assign(i, inci);
 	return i;
 };
+export const deleteIncidencia = (id) => {
+	const pos = incidencias.findIndex((i) => i.id == id);
+	if (pos === -1) return false;
+	incidencias.splice(pos, 1);
+	return true;
+};

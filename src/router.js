@@ -2,6 +2,7 @@ import { incidenciasHome } from './views/incidencias-home';
 import { incidenciasForm } from './views/incidencias-form';
 import { incidenciasId } from './views/incidencias-id';
 import {
+	deleteIncidencia,
 	editIncidencia,
 	estats,
 	prioritats,
@@ -41,6 +42,16 @@ const router = async () => {
 window.addEventListener('hashchange', router);
 app.addEventListener('click', async (e) => {
 	const clic = e.target;
+	const accio = clic.closest('[data-action]');
+	if (accio) {
+		if (accio.dataset.action === 'eliminar') {
+			if (confirm('Segur que vols eliminar aquesta incidència?')) {
+				deleteIncidencia(accio.dataset.id);
+				await router();
+			}
+		}
+		return;
+	}
 	const fila = clic.closest('[data-inc]');
 	if (fila) {
 		location.hash = '#/incidencias/' + fila.dataset.inc;
@@ -62,15 +73,39 @@ app.addEventListener('submit', (e) => {
 		msgError.textContent = '';
 		let i = '';
 		const camps = [
-			{ id: 'form-titol', valid: iptTitol !== '', msg: 'El títol és obligatori' },
-			{ id: 'form-descripcio', valid: iptDescripcio !== '', msg: 'La descripció és obligatòria' },
-			{ id: 'form-estat', valid: estats.includes(iptEstat), msg: 'Estat no vàlid' },
-			{ id: 'form-prioritat', valid: prioritats.includes(iptPrioritat), msg: 'Prioritat no vàlida' },
-			{ id: 'form-assignat', valid: iptAssignat !== '', msg: 'Cal indicar la persona assignada' },
+			{
+				id: 'form-titol',
+				valid: iptTitol !== '',
+				msg: 'El títol és obligatori',
+			},
+			{
+				id: 'form-descripcio',
+				valid: iptDescripcio !== '',
+				msg: 'La descripció és obligatòria',
+			},
+			{
+				id: 'form-estat',
+				valid: estats.includes(iptEstat),
+				msg: 'Estat no vàlid',
+			},
+			{
+				id: 'form-prioritat',
+				valid: prioritats.includes(iptPrioritat),
+				msg: 'Prioritat no vàlida',
+			},
+			{
+				id: 'form-assignat',
+				valid: iptAssignat !== '',
+				msg: 'Cal indicar la persona assignada',
+			},
 		];
 		for (const c of camps) {
-			document.querySelector(`#${c.id}`).setAttribute('aria-invalid', String(!c.valid));
-			document.querySelector(`#${c.id}-error`).textContent = c.valid ? '' : c.msg;
+			document
+				.querySelector(`#${c.id}`)
+				.setAttribute('aria-invalid', String(!c.valid));
+			document.querySelector(`#${c.id}-error`).textContent = c.valid
+				? ''
+				: c.msg;
 		}
 		const primerError = camps.find((c) => !c.valid);
 		if (primerError) {
